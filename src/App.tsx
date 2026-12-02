@@ -3,7 +3,7 @@ import { MoreMenu, pillClass } from './components/MoreMenu'
 import { applyMeta, t, tx } from './i18n'
 import { startAnalytics, track } from './analytics'
 import { Hint } from './components/Hint'
-import { landing, peakEvery, stats, trackLanding } from './share'
+import { arrive, landing, peakEvery, stats, trackLanding } from './share'
 import { Tag } from './components/Tag'
 import { type GameApi, startGame } from './game'
 
@@ -33,6 +33,8 @@ export default function App() {
     applyMeta('peel')
     startAnalytics('peel')
     trackLanding()
+    // a portal visit (zip's heat pack): a tag where a recipient's would sit, on peel's white film label
+    arrive('peel', ['top-14', 'bg-white text-[#26302A] font-medium'])
     const g = startGame(ref.current!, {
       onFirst() {
         setTouched(true)
