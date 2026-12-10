@@ -39,6 +39,11 @@ export function layoutFor(kind: Kind, w: number, h: number, dpr: number, layer2 
     filmArea = Math.abs(a) / 2
   }
   const round = !!D.round
+  // Phones: an object whose tab is bottom right would put it under the family pill (the shared bottom-right column,
+  // 64 px wide, its top 150 px above the bottom edge), so it is lifted until the tab clears the pill. By D.corner, so
+  // the phone's second layer (tab top left) stays on the first.
+  let ocy = cy ?? 0.5 * h
+  if (w < 700 && D.corner === 'br' && (w + ow) / 2 + 0.5 * T > w - 70) ocy = Math.min(ocy, Math.max(h - 158 - oh / 2 - 0.5 * T, oh / 2 + 12))
   return {
     kind,
     layer2,
@@ -46,7 +51,7 @@ export function layoutFor(kind: Kind, w: number, h: number, dpr: number, layer2 
     h,
     dpr,
     cx: w / 2,
-    cy: cy ?? 0.5 * h,
+    cy: ocy,
     rot,
     ow,
     oh,
